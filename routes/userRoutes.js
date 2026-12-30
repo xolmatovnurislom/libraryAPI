@@ -6,12 +6,14 @@ const { roleMiddleware } = require("../middlewares/roleMiddleware")
 
 router.get(
     "/users",
+    authMiddleware, roleMiddleware("admin"),
     userController.getUser
 )
 
 router.get(
     "/users/profile",
-    authMiddleware, roleMiddleware("user"), userController.profile
+    authMiddleware,
+    userController.profile
 )
 
 router.get(
@@ -41,7 +43,7 @@ router.post(
 
 router.delete(
     "/users/:id",
-    // authMiddleware, roleMiddleware("user", "admin"), 
+    authMiddleware, roleMiddleware("user", "admin"), 
     userController.deleteUser
 )
 

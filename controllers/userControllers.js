@@ -128,7 +128,8 @@ exports.updateUser = async (req, res) => {
 
 exports.profile = async (req, res) => {
     res.status(200).json({
-        message: "profilingizga xush kelibsiz!"
+        message: "profilega ruxsat berildi",
+        name: req.user
     })
 }
 

@@ -6,6 +6,7 @@ const generateToken = (user) => {
         {
             id: user._id,
             role: user.role,
+            ism: user.ism
         },
         process.env.JWT_SECRET,
         {expiresIn: "1d"}
